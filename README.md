@@ -1,196 +1,223 @@
-<p align="center">
-  <img src="assets/readme-banner.png" alt="Taste Skill - Anti-slop Agent Skills for premium frontends" width="100%" />
-</p>
-
-# Taste Skill
-
-<p align="center">
-  <em>The Anti-Slop Frontend Framework for AI Agents</em>
-</p>
-
-<p align="center">
-  <a href="https://tasteskill.dev" title="Taste Skill - tasteskill.dev">
-    <img src="assets/taste-skill-logo.webp" width="80" height="80" alt="Taste Skill" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://tasteskill.dev">
-    <img src="https://img.shields.io/badge/OPEN-tasteskill.dev-%23a855f7?style=for-the-badge&labelColor=%230f172a" alt="Open tasteskill.dev" />
-  </a>
-</p>
-
-Portable **Agent Skills** that upgrade AI-built interfaces: stronger layout, typography, motion, and spacing instead of boilerplate-looking UIs. This repo also includes **image-generation skills** for reference boards (web, mobile, brand kits). Pair them with **ChatGPT Images** or similar generators, then hand the frames to Codex, Cursor, or Claude Code for implementation.
-
-<p align="center">
-<a href="https://github.com/Leonxlnx/taste-skill/stargazers"><img src="https://img.shields.io/github/stars/Leonxlnx/taste-skill?style=for-the-badge&logo=github&labelColor=1e293b&color=fbbf24" alt="GitHub stars"/></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-fbbf24?style=for-the-badge&labelColor=1e293b" alt="MIT License"/></a>
-<a href="#installing"><img src="https://img.shields.io/badge/Tools-Codex%20%C2%B7%20Cursor%20%C2%B7%20Claude-111827?style=for-the-badge&labelColor=1e293b" alt="Supported agents"/></a>
-<a href="https://www.tasteskill.dev/changelog"><img src="https://img.shields.io/badge/Changelog-Latest-059669?style=for-the-badge&labelColor=1e293b" alt="Changelog on tasteskill.dev"/></a>
-</p>
-
-## Disclaimer
-
-Taste Skill has no official token, coin, or crypto project. Any token using my name, image, or project is unaffiliated and not endorsed by me.
-
-<p align="center"><sub><a href="#disclaimer">Disclaimer</a> · <a href="#installing">Install</a> · <a href="#skills">Skills</a> · <a href="#settings-taste-skill-only">Settings</a> · <a href="#examples">Examples</a> · <a href="#support-the-project">Sponsor</a> · <a href="#research">Research</a> · <a href="#common-questions">FAQ</a> · <a href="#license">License</a></sub></p>
-
-## Feedback & Contributions
-
-We would love your feedback. Suggestions and bug reports:
-
-- Open a Pull Request or Issue on GitHub  
-- DM [@lexnlin](https://x.com/lexnlin) or [@blueemi99](https://x.com/blueemi99)  
-- Email us at [hello@tasteskill.dev](mailto:hello@tasteskill.dev)
-
-## Installing
-
-The [`npx skills add`](https://github.com/vercel-labs/agent-skills) CLI scans the `skills/` folder in this repo, so **all skills below (code and image-generation) install the same way.**
-
-```bash
-npx skills add https://github.com/Leonxlnx/taste-skill
-```
-
-Install a single skill by its **install name** (the `name:` field inside the SKILL frontmatter, not the folder name):
-
-```bash
-npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
-```
-
-You can also copy any `SKILL.md` into your project or paste it into ChatGPT / Codex conversations.
-
-### Updating from the previous version
-
-The default `taste-skill` (install name `design-taste-frontend`) is now **v2 (experimental)**, a substantial rewrite of the original v1. If you already have v1 installed, just re-run the install command and you will be upgraded:
-
-```bash
-npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
-```
-
-The install name did not change, so no script updates are needed. The newer SKILL.md replaces the older one in place.
-
-If you depend on the exact behavior of v1 and want to pin to it explicitly:
-
-```bash
-npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend-v1"
-```
-
-See [CHANGELOG.md](CHANGELOG.md) for the full v1 to v2 diff and the rationale.
-
-## Skills
-
-Each skill does one job; you do not need all of them at once. **Implementation skills** output code. **Image-generation skills** output reference images only.
-
-The `Install name` column is the exact value you pass to `--skill`.
-
-| Skill (folder) | Install name | Description |
-| --- | --- | --- |
-| **taste-skill** | `design-taste-frontend` | 🆕 **v2 (experimental)** - substantial rewrite of the default skill. Reads the brief, infers the design language, tunes three dials (VARIANCE / MOTION / DENSITY). Brief inference, design-system map, hard em-dash ban, canonical GSAP code skeletons, redesign-audit protocol, strict pre-flight check. Actively iterating toward v2.0.0 stable. |
-| **taste-skill-v1** | `design-taste-frontend-v1` | The original v1 of taste-skill, preserved for projects depending on its exact behavior. Use only if the v2 default breaks something specific in your workflow. |
-| **gpt-tasteskill** | `gpt-taste` | Stricter variant for GPT/Codex: higher layout variance, stronger GSAP direction, aggressive anti-slop. |
-| **image-to-code-skill** | `image-to-code` | Image-first pipeline: generate site references, analyze them, then implement the frontend to match. |
-| **redesign-skill** | `redesign-existing-projects` | Existing projects: audit the UI first, then fix layout, spacing, hierarchy, styling. |
-| **soft-skill** | `high-end-visual-design` | Polished, calm, expensive UI with softer contrast, whitespace, premium fonts, spring motion. |
-| **output-skill** | `full-output-enforcement` | When the model ships half-finished work: full output, no placeholder comments. |
-| **minimalist-skill** | `minimalist-ui` | Editorial product UI (Notion/Linear vibes), restrained palette, crisp structure. |
-| **brutalist-skill** | `industrial-brutalist-ui` | Hard mechanical language: Swiss type, sharp contrast, experimental layout. |
-| **stitch-skill** | `stitch-design-taste` | Google Stitch-compatible rules, including optional `DESIGN.md` export format. |
-
-### Image generation skills
-
-These produce design images only (no code). Use with ChatGPT Images, Codex image mode, or any agent that generates images.
-
-| Skill (folder) | Install name | Description |
-| --- | --- | --- |
-| **imagegen-frontend-web** | `imagegen-frontend-web` | Website comps: hero, landing, multi-section with strong typography, spacing, anti-slop art direction. |
-| **imagegen-frontend-mobile** | `imagegen-frontend-mobile` | Mobile screens and flows: iOS/Android/cross-platform, mockups, readable type, coherent sets. |
-| **brandkit** | `brandkit` | Brand-kit boards: logo directions, palettes, type, identity applications across categories. |
-
-### Which one should I use?
-
-- Start with **taste-skill** for the safest general default. (Now v2 experimental - see what changed in the [CHANGELOG](CHANGELOG.md).)
-- If you depend on the exact behavior of the original taste-skill, install **taste-skill-v1** instead. 
-- Use **gpt-taste** when you want the stricter GPT/Codex-oriented rules and motion/layout enforcement. 
-- Use **image-to-code-skill** for image → analyze → code website workflows. 
-- Use **redesign-skill** to improve an existing codebase instead of greenfield styling. 
-- Add **soft-skill**, **minimalist-skill**, or **brutalist-skill** when the visual direction is already chosen. 
-- Add **output-skill** if the agent keeps truncating output. 
-- Use **imagegen-frontend-web**, **imagegen-frontend-mobile**, or **brandkit** when the deliverable is **images** (comps, flows, identity boards), then pass results to your coding agent.
-
-### Image-first tip
-
-For **image-to-code-skill**, state the pipeline in the prompt, e.g.: `follow the skill: generate images, then analyze, then code`.
-
-### ChatGPT Images and Codex
-
-Attach or paste **`imagegen-frontend-web`**, **`imagegen-frontend-mobile`**, or **`brandkit`** and ask for the frames you need, then feed the renders to Codex, Cursor, or Claude Code. Use **image-to-code-skill** when you want one workflow that both generates references and implements the site in code.
-
-## Settings (taste-skill only)
-
-Numbers at the top of the file are 1-10 dials:
-
-- **DESIGN_VARIANCE**: Layout experimentation (lower: centered/clean · higher: asymmetric/modern).
-- **MOTION_INTENSITY**: Animation depth (lower: hover · higher: scroll/magnetic).
-- **VISUAL_DENSITY**: Information per viewport (lower: spacious · higher: dense dashboards).
-
-## Examples
-
-Created with taste-skill:
+# UI Taste Skill
 
 <p>
-  <img src="examples/floria-top.webp" width="400" />
-  <img src="examples/floria-bottom.webp" width="400" />
+  <img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-24292f?style=flat-square&logo=github">
+  <img alt="Frontend Design" src="https://img.shields.io/badge/focus-frontend_taste-0969da?style=flat-square">
+  <img alt="Agent Skills" src="https://img.shields.io/badge/format-agent_skills-1f883d?style=flat-square">
+  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-6f42c1?style=flat-square">
 </p>
 
-## Support the project
+A Codex skill bundle for raising the visual quality of AI-built frontends:
+layout, typography, spacing, motion, image direction, and anti-template review.
 
-If Taste Skill helps you, consider sponsoring:
+This adapted repo turns the upstream Taste Skill project into a practical local
+toolkit for Jason's Codex workflows. It keeps the useful upstream skills, makes
+the repo easier to scan, and documents how to install one skill or use the whole
+bundle as a frontend taste calibration layer.
 
-[Sponsor on GitHub](https://github.com/sponsors/Leonxlnx)
+## Quick Navigation
 
-### Current Sponsors
+- [What This Repo Does](#what-this-repo-does): the operating scope.
+- [Skill Map](#skill-map): all bundled skills and install names.
+- [Use The Skills](#use-the-skills): install, copy, or source a skill.
+- [Working Rules](#working-rules): how this repo should guide agents.
+- [Repository Layout](#repository-layout): where the important files live.
+- [Origin And Adaptation](#origin-and-adaptation): upstream and adapter record.
+- [Attribution](#attribution): project ownership and license boundary.
 
-<a href="https://github.com/dnakov"><img src="https://github.com/dnakov.png" width="40" height="40" style="border-radius:50%" alt="dnakov" title="dnakov" /></a>
-<a href="https://github.com/AkramReshad"><img src="https://github.com/AkramReshad.png" width="40" height="40" style="border-radius:50%" alt="AkramReshad" title="AkramReshad" /></a>
-<a href="https://github.com/ajmalaksar25"><img src="https://github.com/ajmalaksar25.png" width="40" height="40" style="border-radius:50%" alt="ajmalaksar25" title="ajmalaksar25" /></a>
-<a href="https://github.com/krikkkk"><img src="https://github.com/krikkkk.png" width="40" height="40" style="border-radius:50%" alt="krikkkk" title="krikkkk" /></a>
-<a href="https://github.com/navanchauhan"><img src="https://github.com/navanchauhan.png" width="40" height="40" style="border-radius:50%" alt="navanchauhan" title="navanchauhan" /></a>
-<a href="https://github.com/robinebers"><img src="https://github.com/robinebers.png" width="40" height="40" style="border-radius:50%" alt="robinebers" title="robinebers" /></a>
-<a href="https://github.com/JKc66"><img src="https://github.com/JKc66.png" width="40" height="40" style="border-radius:50%" alt="JKc66" title="JKc66" /></a>
-<a href="https://github.com/u2393696078-rgb"><img src="https://github.com/u2393696078-rgb.png" width="40" height="40" style="border-radius:50%" alt="u2393696078-rgb" title="u2393696078-rgb" /></a>
-<a href="https://github.com/a-human-created-this"><img src="https://github.com/a-human-created-this.png" width="40" height="40" style="border-radius:50%" alt="a-human-created-this" title="a-human-created-this" /></a>
-<a href="https://github.com/AtharvaJaiswal005"><img src="https://github.com/AtharvaJaiswal005.png" width="40" height="40" style="border-radius:50%" alt="AtharvaJaiswal005" title="AtharvaJaiswal005" /></a>
-<a href="https://github.com/ghughes7"><img src="https://github.com/ghughes7.png" width="40" height="40" style="border-radius:50%" alt="ghughes7" title="ghughes7" /></a>
-<a href="https://github.com/mccun934"><img src="https://github.com/mccun934.png" width="40" height="40" style="border-radius:50%" alt="mccun934" title="mccun934" /></a>
+## What This Repo Does
 
-<p align="center">
- <a href="https://www.star-history.com/leonxlnx/taste-skill">
-  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=Leonxlnx/taste-skill&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=Leonxlnx/taste-skill" />
-   <img alt="Star History Rank" src="https://api.star-history.com/badge?repo=Leonxlnx/taste-skill" />
-  </picture>
- </a>
+This repository provides portable `SKILL.md` files for AI coding agents that
+need stronger frontend judgment. The skills help an agent read a brief, choose
+an appropriate design language, and avoid common AI UI defaults such as generic
+centered heroes, purple-blue gradients, repeated card grids, weak contrast, and
+unfinished placeholder output.
+
+It works best for:
+
+- landing pages
+- portfolio pages
+- marketing sites
+- frontend redesigns
+- image-to-code website workflows
+- design-reference image generation
+- brand-kit and visual-direction boards
+
+It is not the canonical home for a single product UI. Treat it as a reusable
+agent-skill library that can be installed into Codex, Cursor, Claude Code, or
+another agent environment that can read skill instructions.
+
+## Skill Map
+
+Each skill has one job. Install only the skill that matches the task, or install
+the whole repository when you want the agent to discover the full bundle.
+
+| Skill Folder | Install Name | Use When |
+| --- | --- | --- |
+| `taste-skill` | `design-taste-frontend` | Default frontend taste skill. Reads the brief, sets design dials, and ships less templated landing pages, portfolios, and redesigns. |
+| `taste-skill-v1` | `design-taste-frontend-v1` | Compatibility copy of the original v1 behavior. Use when a workflow depends on the older rules. |
+| `gpt-tasteskill` | `gpt-taste` | Stricter GPT/Codex-oriented variant with stronger layout variance and motion enforcement. |
+| `image-to-code-skill` | `image-to-code` | Image-first website workflow: generate references, analyze them, then implement the frontend. |
+| `redesign-skill` | `redesign-existing-projects` | Existing frontend projects that need audit-first visual cleanup. |
+| `soft-skill` | `high-end-visual-design` | Calm, polished, premium UI direction. |
+| `minimalist-skill` | `minimalist-ui` | Quiet editorial/product UI with restrained structure. |
+| `brutalist-skill` | `industrial-brutalist-ui` | Hard industrial, Swiss, tactical, or terminal-like visual systems. |
+| `stitch-skill` | `stitch-design-taste` | Google Stitch-oriented design-system instructions and optional `DESIGN.md` output. |
+| `output-skill` | `full-output-enforcement` | Cases where an agent keeps truncating, hand-waving, or leaving placeholders. |
+| `imagegen-frontend-web` | `imagegen-frontend-web` | Generate premium website section references as images only. |
+| `imagegen-frontend-mobile` | `imagegen-frontend-mobile` | Generate mobile app screen or flow references as images only. |
+| `brandkit` | `brandkit` | Generate logo, identity, palette, and brand-system boards as images only. |
+
+## Gallery
+
+The included upstream example shows the type of frontend polish these skills
+are meant to push agents toward: clearer composition, stronger hierarchy, and
+more deliberate visual rhythm.
+
+<p>
+  <img src="examples/floria-top.webp" alt="Taste Skill frontend example top section" width="48%">
+  <img src="examples/floria-bottom.webp" alt="Taste Skill frontend example lower section" width="48%">
 </p>
 
-## Research
+Full example image:
+[examples/floria-full.webp](examples/floria-full.webp)
 
-Background writing that shaped these skills lives in [`research/`](research/).
+## Use The Skills
 
-## Common Questions
+Clone this adapted repository:
 
-**How is this different from other AI design skills?**  
-Multiple specialized variants, adjustable dials in key skills, anti-repetition rules informed by dedicated research. All are framework agnostic across major coding agents.
+```bash
+git clone git@github.com:JasonLn0711/codex-skill-ui-taste-skill.git
+cd codex-skill-ui-taste-skill
+```
 
-**Does it work with React, Vue, Svelte?**  
-Yes. Rules target design intent, not a single framework API.
+Install the full skill bundle with the Agent Skills CLI:
 
-**What is SKILL.md?**  
-A portable instruction file agents can load automatically; install via `npx skills add` or by copying into a repo or conversation.
+```bash
+npx skills add https://github.com/JasonLn0711/codex-skill-ui-taste-skill
+```
 
-**Do image-generation skills install with `npx skills add`?**  
-Yes. They live under `skills/` alongside the code skills so the same CLI discovers them.
+Install one skill by its install name:
+
+```bash
+npx skills add https://github.com/JasonLn0711/codex-skill-ui-taste-skill --skill "design-taste-frontend"
+```
+
+Use a skill in a Codex request:
+
+```text
+Use $design-taste-frontend redesign this landing page. Keep the existing brand
+copy, improve spacing, hierarchy, mobile layout, and button contrast.
+```
+
+Use the image-first workflow:
+
+```text
+Use $image-to-code for this marketing site. Generate section references first,
+analyze them, then implement the page to match the chosen direction.
+```
+
+Use an image-generation skill only:
+
+```text
+Use $imagegen-frontend-web to create six separate horizontal reference images
+for a premium research-lab website: hero, trust, method, proof, workflow, CTA.
+Do not write code yet.
+```
+
+For local shell lookup, this repo also includes `skill.sh`:
+
+```bash
+source ./skill.sh taste-skill
+source ./skill.sh image-to-code-skill
+source ./skill.sh brandkit
+```
+
+## Working Rules
+
+Use this repo as a frontend taste control layer, not as decorative prompt
+padding. A good run should produce a clear design read, a coherent visual
+system, complete responsive states, and a final UI that matches the task
+instead of the agent's default style.
+
+Core rules:
+
+- Read the brief before choosing a visual direction.
+- Match the audience and product category before applying a style.
+- Prefer official design-system packages when the brief clearly names one.
+- Use image-generation skills for references, not as a substitute for code.
+- Keep implementation skills and image-only skills separate.
+- Preserve v1 only for backward compatibility.
+- Treat `CHANGELOG.md` as the update record for skill behavior changes.
+- Keep upstream attribution visible when adapting or publishing.
+
+Quality failure signals:
+
+- The UI looks like a generic AI SaaS template.
+- Every section repeats the same centered text plus three-card grid.
+- The page claims motion but ships static or broken interactions.
+- The design uses random accent colors across sections.
+- Buttons, nav text, or image overlays fail contrast or readability.
+- The agent skips requested sections or leaves placeholder comments.
+
+## Repository Layout
+
+```text
+.
+|-- README.md
+|-- CHANGELOG.md
+|-- LICENSE
+|-- skill.sh
+|-- assets/
+|   |-- readme-banner.png
+|   `-- taste-skill-logo.webp
+|-- examples/
+|   |-- floria-full.webp
+|   |-- floria-top.webp
+|   `-- floria-bottom.webp
+|-- research/
+|   `-- laziness/
+`-- skills/
+    |-- brandkit/
+    |-- brutalist-skill/
+    |-- gpt-tasteskill/
+    |-- image-to-code-skill/
+    |-- imagegen-frontend-mobile/
+    |-- imagegen-frontend-web/
+    |-- minimalist-skill/
+    |-- output-skill/
+    |-- redesign-skill/
+    |-- soft-skill/
+    |-- stitch-skill/
+    |-- taste-skill/
+    `-- taste-skill-v1/
+```
+
+## Origin And Adaptation
+
+This repository is adapted from the original Taste Skill project:
+[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill).
+
+The upstream project defines the anti-slop frontend skill set, install names,
+example assets, research notes, and the v2 experimental direction for
+`design-taste-frontend`.
+
+This adapted version keeps the core skill bundle while adding a Jason-facing
+README structure that makes the repo easier to use as a local Codex skill
+library:
+
+- Clear operating scope for the adapted repo.
+- Skill map organized by task.
+- Jason repository install commands.
+- Explicit working rules for agent use.
+- Separated upstream attribution and adapter ownership.
+
+## Attribution
+
+- Original project: [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill), created by Leonxlnx.
+- Adapted by: Jason-C.S. / [JasonLn0711](https://github.com/JasonLn0711)
+- Contact: <JasonLn0711@users.noreply.github.com>
 
 ## License
 
-[MIT License](LICENSE) · Copyright (c) 2026 Leonxlnx
+MIT License. See [LICENSE](LICENSE).
